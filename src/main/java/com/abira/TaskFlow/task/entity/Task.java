@@ -1,4 +1,4 @@
-package com.abira.TaskFlow.entity;
+package com.abira.TaskFlow.task.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

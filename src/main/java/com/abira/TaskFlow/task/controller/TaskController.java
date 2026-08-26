@@ -1,13 +1,13 @@
-package com.abira.TaskFlow.controller;
+package com.abira.TaskFlow.task.controller;
 
-import com.abira.TaskFlow.entity.Task;
-import com.abira.TaskFlow.repository.TaskRepository;
+import com.abira.TaskFlow.task.entity.Task;
+import com.abira.TaskFlow.task.repository.TaskRepository;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/task")
+@RequestMapping("/api/tasks")
 public class TaskController {
 
     private final TaskRepository taskRepository;
