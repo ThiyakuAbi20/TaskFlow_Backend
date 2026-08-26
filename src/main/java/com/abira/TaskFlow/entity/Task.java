@@ -10,7 +10,7 @@ public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String TaskId;
+    private Long TaskId;
 
     private String Title;
 
@@ -19,17 +19,17 @@ public class Task {
     public Task() {
     }
 
-    public Task(String taskId, String title, String description) {
+    public Task(Long taskId, String title, String description) {
         TaskId = taskId;
         Title = title;
         Description = description;
     }
 
-    public String getTaskId() {
+    public Long getTaskId() {
         return TaskId;
     }
 
-    public void setTaskId(String taskId) {
+    public void setTaskId(Long taskId) {
         TaskId = taskId;
     }
 
