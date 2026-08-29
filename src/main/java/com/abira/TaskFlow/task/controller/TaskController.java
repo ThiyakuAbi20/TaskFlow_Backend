@@ -5,6 +5,7 @@ import com.abira.TaskFlow.task.entity.Task;
 import com.abira.TaskFlow.task.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
+import com.abira.TaskFlow.task.dto.TaskResponse;
 
 import java.util.List;
 
@@ -36,8 +37,7 @@ public class TaskController {
 
     //read by ID
     @GetMapping("/{id}")
-    public Task getTaskById(@PathVariable Long id) {
-
+    public TaskResponse getTaskById(@PathVariable Long id) {
         return taskService.getTaskById(id);
     }
 
@@ -45,10 +45,9 @@ public class TaskController {
     @PutMapping("/{id}")
     public Task updateTask(
             @PathVariable Long id,
-            @RequestBody Task taskDetails
+            @Valid @RequestBody TaskRequest taskRequest
     ) {
-
-        return taskService.updateTask(id,taskDetails);
+        return taskService.updateTask(id, taskRequest);
     }
 
     //delete by id
