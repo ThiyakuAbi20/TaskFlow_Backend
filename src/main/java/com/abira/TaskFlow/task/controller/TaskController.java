@@ -1,7 +1,9 @@
 package com.abira.TaskFlow.task.controller;
 
+import com.abira.TaskFlow.task.dto.TaskRequest;
 import com.abira.TaskFlow.task.entity.Task;
-import com.abira.TaskFlow.task.repository.TaskRepository;
+import com.abira.TaskFlow.task.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -10,53 +12,50 @@ import java.util.List;
 @RequestMapping("/api/tasks")
 public class TaskController {
 
-    private final TaskRepository taskRepository;
 
-    public TaskController(TaskRepository taskRepository) {
-        this.taskRepository = taskRepository;
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
     }
+
 
     //read
     @GetMapping
-    public List<Task> getAllTask() {
+    public List<Task> getAllTasks() {
 
-        return taskRepository.findAll();
+        return taskService.findAll();
     }
 
     //create
     @PostMapping
-    public Task createTask(Task task) {
+    public Task createTask(@Valid @RequestBody TaskRequest taskRequest) {
 
-        return taskRepository.save(task);
+        return taskService.createTask(taskRequest);
     }
 
     //read by ID
     @GetMapping("/{id}")
-    public Task getTaskById(@PathVariable int id) {
+    public Task getTaskById(@PathVariable Long id) {
 
-        return taskRepository.findById((long) id).orElse(null);
+        return taskService.getTaskById(id);
     }
 
     //update by id
     @PutMapping("/{id}")
-    public Task updateTask(@PathVariable int id, Task taskDetails) {
+    public Task updateTask(
+            @PathVariable Long id,
+            @RequestBody Task taskDetails
+    ) {
 
-        Task task = taskRepository.findById((long) id).orElse(null);
-
-        if(task != null) {
-            task.setTitle(taskDetails.getTitle());
-            task.setDescription(taskDetails.getDescription());
-            return taskRepository.save(task);
-        }
-
-        return null;
+        return taskService.updateTask(id,taskDetails);
     }
 
     //delete by id
     @DeleteMapping("/{id}")
-    public void deleteTask(@PathVariable int id) {
+    public void deleteTask(@PathVariable Long id) {
 
-        taskRepository.deleteById((long) id);
+        taskService.deleteById(id);
     }
 
 }

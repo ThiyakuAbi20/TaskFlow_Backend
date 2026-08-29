@@ -4,48 +4,49 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long TaskId;
+    private Long taskId;
 
-    private String Title;
+    private String title;
 
-    private String Description;
+    private String description;
 
     public Task() {
     }
 
     public Task(Long taskId, String title, String description) {
-        TaskId = taskId;
-        Title = title;
-        Description = description;
+        this.taskId = taskId;
+        this.title = title;
+        this.description = description;
     }
 
     public Long getTaskId() {
-        return TaskId;
+        return taskId;
     }
 
     public void setTaskId(Long taskId) {
-        TaskId = taskId;
+        this.taskId = taskId;
     }
 
     public String getTitle() {
-        return Title;
+        return title;
     }
 
     public void setTitle(String title) {
-        Title = title;
+        this.title = title;
     }
 
     public String getDescription() {
-        return Description;
+        return description;
     }
 
     public void setDescription(String description) {
-        Description = description;
+        this.description = description;
     }
 }

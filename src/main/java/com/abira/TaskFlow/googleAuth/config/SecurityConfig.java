@@ -1,4 +1,4 @@
-package com.abira.TaskFlow.auth.config;
+package com.abira.TaskFlow.googleAuth.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -15,7 +15,12 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
         http
-                .authorizeHttpRequests(auth -> auth.anyRequest().authenticated())
+                .csrf(csrf -> csrf.disable())
+
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/api/tasks/**").permitAll()
+                        .anyRequest().authenticated()
+                )
                 .oauth2Login(Customizer.withDefaults());
 
         return http.build();

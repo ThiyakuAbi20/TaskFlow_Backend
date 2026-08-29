@@ -1,4 +1,4 @@
-package com.abira.TaskFlow.auth.controller;
+package com.abira.TaskFlow.googleAuth.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
